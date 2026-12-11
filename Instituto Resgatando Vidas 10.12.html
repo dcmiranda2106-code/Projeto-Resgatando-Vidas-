@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instituto Resgatando Vidas">
+    <title>Instituto Resgatando Vidas</title>
+    <style>
+        :root {
+            --verde: #1f7a50;
+            --verde-escuro: #14533a;
+            --laranja: #f4a261;
+            --branco: #ffffff;
+            --cinza: #f4f7f5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #24342b;
+            background: var(--cinza);
+        }
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin-inline: auto;
+        }
+        .topo {
+            background: var(--branco);
+            border-bottom: 1px solid #dde7e0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .topo .container {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--verde-escuro);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .marca-imagem {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--laranja);
+            color: var(--branco);
+            font-size: 24px;
+        }
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: #30483a;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .menu a:hover,
+        .menu a:focus-visible {
+            background: #eaf4ee;
+            color: var(--verde);
+        }
+        .botao {
+            background: var(--laranja);
+            color: #4a321f !important;
+        }
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 8px;
+            background: #eaf4ee;
+            color: var(--verde-escuro);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+        }
+        .hero {
+            min-height: 420px;
+            display: grid;
+            align-items: center;
+            background: linear-gradient(135deg, #14533a, #1f7a50);
+            color: var(--branco);
+        }
+        .hero-conteudo {
+            max-width: 650px;
+            padding-block: 72px;
+        }
+        .hero h1 {
+            margin-bottom: 18px;
+            font-size: clamp(38px, 7vw, 68px);
+            line-height: 1.02;
+        }
+        .hero p {
+            max-width: 540px;
+            margin-bottom: 28px;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+        .hero .botao {
+            display: inline-block;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        section { padding-block: 64px; }
+        section h2 {
+            margin-bottom: 20px;
+            color: var(--verde-escuro);
+            font-size: 32px;
+        }
+        .cartoes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .cartao {
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--branco);
+            box-shadow: 0 8px 24px rgba(20, 83, 58, 0.08);
+        }
+        .area-doador { background: #eaf4ee; }
+        .area-doador h2 { margin-bottom: 12px; }
+        .area-intro { margin-bottom: 24px; }
+        .painel {
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--branco);
+            box-shadow: 0 8px 24px rgba(20, 83, 58, 0.08);
+        }
+        .painel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .painel h3 { margin-bottom: 16px; color: var(--verde-escuro); }
+        .campo { display: grid; gap: 6px; margin-bottom: 14px; }
+        .campo label { font-weight: 600; }
+        .campo input, .item-doacao input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #b8c9bd;
+            border-radius: 7px;
+            font: inherit;
+        }
+        .campo input:focus, .item-doacao input:focus {
+            outline: 3px solid rgba(31, 122, 80, 0.2);
+            border-color: var(--verde);
+        }
+        .acao {
+            min-height: 44px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--verde);
+            color: var(--branco);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .acao:hover { background: var(--verde-escuro); }
+        .acao-secundaria { background: #eaf4ee; color: var(--verde-escuro); }
+        .acao-secundaria:hover { background: #d7e9dd; }
+        .acao-perigo { background: #a83232; }
+        .acao-perigo:hover { background: #812626; }
+        .linha-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+        .mensagem { min-height: 24px; margin-top: 12px; }
+        .mensagem.erro { color: #a83232; }
+        .mensagem.sucesso { color: var(--verde-escuro); }
+        .credenciais-demo {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #f4f7f5;
+            line-height: 1.6;
+        }
+        .lista { display: grid; gap: 12px; margin-top: 16px; }
+        .registro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #dde7e0;
+            border-radius: 8px;
+        }
+        .registro p { margin-top: 5px; line-height: 1.5; }
+        .registro .linha-acoes { flex-shrink: 0; }
+        .itens-doacao { display: grid; gap: 10px; margin-bottom: 14px; }
+        .item-doacao {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 120px auto;
+            align-items: end;
+            gap: 10px;
+        }
+        .item-doacao .campo { margin: 0; }
+        .sessao-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .sessao-topo h3 { margin: 0; }
+        [hidden] { display: none !important; }
+        footer {
+            padding-block: 24px;
+            background: var(--verde-escuro);
+            color: var(--branco);
+            text-align: center;
+        }
+        @media (max-width: 760px) {
+            .topo .container { min-height: 72px; }
+            .marca-imagem { width: 44px; height: 44px; }
+            .menu-toggle { display: block; }
+            .menu {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 16px;
+                right: 16px;
+                padding: 10px;
+                flex-direction: column;
+                align-items: stretch;
+                border: 1px solid #dde7e0;
+                border-radius: 10px;
+                background: var(--branco);
+                box-shadow: 0 12px 30px rgba(20, 83, 58, 0.14);
+            }
+            .menu.aberto { display: flex; }
+            .cartoes { grid-template-columns: 1fr; }
+            .painel-grid { grid-template-columns: 1fr; }
+            .registro { flex-direction: column; }
+            .item-doacao { grid-template-columns: 1fr 100px; }
+            .item-doacao .remover-item { grid-column: 1 / -1; }
+            .sessao-topo { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <div class="container">
+            <a class="marca" href="#inicio" aria-label="Página inicial">
+                <span class="marca-imagem" aria-hidden="true">♥</span>
+                <span>Instituto<br>Resgatando Vidas</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only">Abrir menu</span>
+            </button>
+            <nav aria-label="Menu principal">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre nós</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a class="botao" href="#doar">Quero ajudar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-conteudo">
+                    <h1>Juntos, podemos resgatar vidas.</h1>
+                    <p>Conheça o Instituto Resgatando Vidas e faça parte de uma rede de cuidado, apoio e solidariedade.</p>
+                    <a class="botao" href="#doar">Faça uma doação</a>
+                </div>
+            </div>
+        </section>
+        <section id="sobre">
+            <div class="container">
+                <h2>Sobre nós</h2>
+                <p>O Instituto Resgatando Vidas promove ações sociais e ajuda a transformar realidades por meio da solidariedade.</p>
+            </div>
+        </section>
+        <section id="projetos">
+            <div class="container">
+                <h2>Nossos projetos</h2>
+                <div class="cartoes">
+                    <article class="cartao"><h3>Doação de alimentos</h3></article>
+                    <article class="cartao"><h3>Apoio a famílias</h3></article>
+                    <article class="cartao"><h3>Ações comunitárias</h3></article>
+                </div>
+            </div>
+        </section>
+        <section id="doar">
+            <div class="container">
+                <h2>Quero ajudar</h2>
+                <p>Faça seu cadastro para registrar e acompanhar suas doações.</p>
+            </div>
+        </section>
+        <section class="area-doador" id="cadastro">
+            <div class="container">
+                <h2>Área do doador</h2>
+                <p class="area-intro">Entre ou crie sua conta para gerenciar doadores e registrar doações com vários itens.</p>
+                <div id="acesso" class="painel-grid">
+                    <form id="form-login" class="painel">
+                        <h3>Entrar</h3>
+                        <div class="campo">
+                            <label for="login-email">E-mail</label>
+                            <input id="login-email" name="email" type="email" autocomplete="username" required>
+                        </div>
+                        <div class="campo">
+                            <label for="login-senha">Senha</label>
+                            <input id="login-senha" name="senha" type="password" autocomplete="current-password" required>
+                        </div>
+                        <button class="acao" type="submit">Entrar</button>
+                        <div class="credenciais-demo">
+                            <strong>Usuário de demonstração</strong><br>
+                            E-mail: demo@resgatandovidas.org.br<br>
+                            Senha: demo123
+                            <button class="acao acao-secundaria" id="entrar-demo" type="button">Entrar como demonstração</button>
+                        </div>
+                    </form>
+                    <form id="form-cadastro" class="painel">
+                        <h3>Cadastro de doador</h3>
+                        <div class="campo">
+                            <label for="cadastro-nome">Nome</label>
+                            <input id="cadastro-nome" name="nome" autocomplete="name" required>
+                        </div>
+                        <div class="campo">
+                            <label for="cadastro-email">E-mail</label>
+                            <input id="cadastro-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="campo">
+                            <label for="cadastro-senha">Senha</label>
+                            <input id="cadastro-senha" name="senha" type="password" minlength="6" autocomplete="new-password" required>
+                        </div>
+                        <button class="acao" type="submit">Criar cadastro</button>
+                    </form>
+                </div>
+                <p id="mensagem-acesso" class="mensagem" role="status" aria-live="polite"></p>
+                <div id="painel-doador" class="painel" hidden>
+                    <div class="sessao-topo">
+                        <h3>Olá, <span id="nome-logado"></span></h3>
+                        <button class="acao acao-secundaria" id="sair" type="button">Sair</button>
+                    </div>
+                    <div class="painel-grid">
+                        <div>
+                            <h3>Doadores</h3>
+                            <form id="form-editar-doador" hidden>
+                                <input id="doador-id" type="hidden">
+                                <div class="campo">
+                                    <label for="doador-nome">Nome</label>
+                                    <input id="doador-nome" required>
+                                </div>
+                                <div class="campo">
+                                    <label for="doador-email">E-mail</label>
+                                    <input id="doador-email" type="email" required>
+                                </div>
+                                <div class="linha-acoes">
+                                    <button class="acao" type="submit">Salvar alterações</button>
+                                    <button class="acao acao-secundaria" id="cancelar-edicao" type="button">Cancelar</button>
+                                </div>
+                            </form>
+                            <div id="lista-doadores" class="lista"></div>
+                        </div>
+                        <div>
+                            <h3>Registrar doação</h3>
+                            <form id="form-doacao">
+                                <div id="itens-doacao" class="itens-doacao"></div>
+                                <div class="linha-acoes">
+                                    <button class="acao acao-secundaria" id="adicionar-item" type="button">Adicionar item</button>
+                                    <button class="acao" type="submit">Registrar doação</button>
+                                </div>
+                            </form>
+                            <p id="mensagem-doacao" class="mensagem" role="status" aria-live="polite"></p>
+                            <h3>Doações registradas</h3>
+                            <div id="lista-doacoes" class="lista"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contato">
+            <div class="container">
+                <h2>Contato</h2>
+                <p>E-mail: contato@resgatandovidas.org.br</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <small>Instituto Resgatando Vidas - 2026</small>
+        </div>
+    </footer>
+    <script>
+        const botaoMenu = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+        botaoMenu.addEventListener("click", () => {
+            const aberto = menu.classList.toggle("aberto");
+            botaoMenu.setAttribute("aria-expanded", String(aberto));
+        });
+        menu.addEventListener("click", (evento) => {
+            if (evento.target.matches("a")) {
+                menu.classList.remove("aberto");
+                botaoMenu.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        const CHAVE_DADOS = "irv-dados-demo";
+        const CHAVE_TOKEN = "irv-token-demo";
+        const EMAIL_DEMO = "demo@resgatandovidas.org.br";
+        const SENHA_DEMO = "demo123";
+        const idDemo = "doador-demo";
+        const acesso = document.querySelector("#acesso");
+        const painelDoador = document.querySelector("#painel-doador");
+        const mensagemAcesso = document.querySelector("#mensagem-acesso");
+        const mensagemDoacao = document.querySelector("#mensagem-doacao");
+
+        function carregarDados() {
+            const salvos = localStorage.getItem(CHAVE_DADOS);
+            if (salvos) return JSON.parse(salvos);
+            const iniciais = {
+                doadores: [{ id: idDemo, nome: "Doador de demonstração", email: EMAIL_DEMO, senhaHash: null }],
+                doacoes: []
+            };
+            localStorage.setItem(CHAVE_DADOS, JSON.stringify(iniciais));
+            return iniciais;
+        }
+
+        function salvarDados(dados) {
+            localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
+        }
+
+        function resposta(status, corpo) {
+            return { status, corpo };
+        }
+
+        async function hashSenha(senha) {
+            if (!crypto.subtle) throw new Error("O cadastro exige um contexto seguro (HTTPS ou localhost).");
+            const bytes = new TextEncoder().encode(senha);
+            const digest = await crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        }
+
+        function novoId() {
+            return crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        }
+
+        async function apiRequest(metodo, rota, corpo) {
+            const dados = carregarDados();
+            if (rota === "/api/auth/register" && metodo === "POST") {
+                const email = corpo.email.trim().toLowerCase();
+                if (dados.doadores.some(doador => doador.email.toLowerCase() === email)) {
+                    return resposta(409, { erro: "Já existe um doador cadastrado com este e-mail." });
+                }
+                const doador = { id: novoId(), nome: corpo.nome.trim(), email, senhaHash: await hashSenha(corpo.senha) };
+                dados.doadores.push(doador);
+                salvarDados(dados);
+                return resposta(201, { doador, token: novoId() });
+            }
+            if (rota === "/api/auth/login" && metodo === "POST") {
+                const email = corpo.email.trim().toLowerCase();
+                const doador = dados.doadores.find(item => item.email.toLowerCase() === email);
+                const senhaCorreta = email === EMAIL_DEMO && corpo.senha === SENHA_DEMO
+                    || doador && doador.senhaHash && doador.senhaHash === await hashSenha(corpo.senha);
+                if (!doador || !senhaCorreta) return resposta(401, { erro: "E-mail ou senha inválidos." });
+                return resposta(200, { doador, token: novoId() });
+            }
+            if (!sessionStorage.getItem(CHAVE_TOKEN)) {
+                return resposta(401, { erro: "Faça login para acessar este recurso." });
+            }
+            if (rota === "/api/donors" && metodo === "GET") return resposta(200, dados.doadores);
+            if (rota === "/api/donors" && metodo === "PUT") {
+                const doador = dados.doadores.find(item => item.id === corpo.id);
+                if (!doador) return resposta(404, { erro: "Doador não encontrado." });
+                const email = corpo.email.trim().toLowerCase();
+                if (dados.doadores.some(item => item.id !== doador.id && item.email.toLowerCase() === email)) {
+                    return resposta(409, { erro: "Já existe um doador cadastrado com este e-mail." });
+                }
+                doador.nome = corpo.nome.trim();
+                doador.email = email;
+                salvarDados(dados);
+                return resposta(200, doador);
+            }
+            if (rota === "/api/donors" && metodo === "DELETE") {
+                if (corpo.id === idDemo) return resposta(403, { erro: "O doador de demonstração não pode ser excluído." });
+                if (dados.doacoes.some(doacao => doacao.doadorId === corpo.id)) {
+                    return resposta(409, { erro: "Este doador possui doações registradas e não pode ser excluído." });
+                }
+                dados.doadores = dados.doadores.filter(doador => doador.id !== corpo.id);
+                salvarDados(dados);
+                return resposta(200, { ok: true });
+            }
+            if (rota === "/api/donations" && metodo === "GET") return resposta(200, dados.doacoes);
+            if (rota === "/api/donations" && metodo === "POST") {
+                if (!corpo.itens.length || corpo.itens.some(item => !item.nome.trim() || !Number.isInteger(item.quantidade) || item.quantidade < 1)) {
+                    return resposta(400, { erro: "Informe ao menos um item e quantidades inteiras maiores que zero." });
+                }
+                const doacao = {
+                    id: novoId(),
+                    doadorId: corpo.doadorId,
+                    doadorNome: dados.doadores.find(doador => doador.id === corpo.doadorId).nome,
+                    data: new Date().toLocaleString("pt-BR"),
+                    itens: corpo.itens.map(item => ({ nome: item.nome.trim(), quantidade: item.quantidade }))
+                };
+                dados.doacoes.unshift(doacao);
+                salvarDados(dados);
+                return resposta(201, doacao);
+            }
+            return resposta(404, { erro: "Rota não encontrada." });
+        }
+
+        function exigirSucesso(resultado) {
+            if (resultado.status < 200 || resultado.status >= 300) throw new Error(resultado.corpo.erro);
+            return resultado.corpo;
+        }
+
+        function exibirMensagem(elemento, texto, erro) {
+            elemento.textContent = texto;
+            elemento.className = `mensagem ${erro ? "erro" : "sucesso"}`;
+        }
+
+        async function entrar(email, senha) {
+            const dados = exigirSucesso(await apiRequest("POST", "/api/auth/login", { email, senha }));
+            sessionStorage.setItem(CHAVE_TOKEN, dados.token);
+            mensagemAcesso.textContent = "";
+            await atualizarPainel(dados.doador);
+        }
+
+        async function atualizarPainel(doadorAtual) {
+            const [doadores, doacoes] = await Promise.all([
+                apiRequest("GET", "/api/donors"),
+                apiRequest("GET", "/api/donations")
+            ]);
+            exigirSucesso(doadores);
+            exigirSucesso(doacoes);
+            document.querySelector("#nome-logado").textContent = doadorAtual.nome;
+            acesso.hidden = true;
+            painelDoador.hidden = false;
+            renderizarDoadores(doadores.corpo);
+            renderizarDoacoes(doacoes.corpo);
+            if (!document.querySelector("#itens-doacao").children.length) adicionarItem();
+        }
+
+        function renderizarDoadores(doadores) {
+            const lista = document.querySelector("#lista-doadores");
+            lista.replaceChildren();
+            doadores.forEach(doador => {
+                const registro = document.createElement("article");
+                registro.className = "registro";
+                const detalhes = document.createElement("div");
+                const nome = document.createElement("strong");
+                nome.textContent = doador.nome;
+                const email = document.createElement("p");
+                email.textContent = doador.email;
+                detalhes.append(nome, email);
+                const acoes = document.createElement("div");
+                acoes.className = "linha-acoes";
+                const editar = document.createElement("button");
+                editar.className = "acao acao-secundaria";
+                editar.type = "button";
+                editar.textContent = "Editar";
+                editar.addEventListener("click", () => {
+                    document.querySelector("#doador-id").value = doador.id;
+                    document.querySelector("#doador-nome").value = doador.nome;
+                    document.querySelector("#doador-email").value = doador.email;
+                    document.querySelector("#form-editar-doador").hidden = false;
+                    document.querySelector("#doador-nome").focus();
+                });
+                const excluir = document.createElement("button");
+                excluir.className = "acao acao-perigo";
+                excluir.type = "button";
+                excluir.textContent = "Excluir";
+                excluir.disabled = doador.id === idDemo;
+                excluir.addEventListener("click", async () => {
+                    if (!window.confirm(`Excluir o cadastro de ${doador.nome}?`)) return;
+                    try {
+                        exigirSucesso(await apiRequest("DELETE", "/api/donors", { id: doador.id }));
+                        await atualizarPainel({ nome: document.querySelector("#nome-logado").textContent });
+                        exibirMensagem(mensagemAcesso, "Cadastro de doador excluído.", false);
+                    } catch (erro) {
+                        exibirMensagem(mensagemAcesso, erro.message, true);
+                    }
+                });
+                acoes.append(editar, excluir);
+                registro.append(detalhes, acoes);
+                lista.append(registro);
+            });
+        }
+
+        function renderizarDoacoes(doacoes) {
+            const lista = document.querySelector("#lista-doacoes");
+            lista.replaceChildren();
+            if (!doacoes.length) {
+                const vazio = document.createElement("p");
+                vazio.textContent = "Ainda não há doações registradas.";
+                lista.append(vazio);
+                return;
+            }
+            doacoes.forEach(doacao => {
+                const registro = document.createElement("article");
+                registro.className = "registro";
+                const detalhes = document.createElement("div");
+                const titulo = document.createElement("strong");
+                titulo.textContent = `${doacao.doadorNome} · ${doacao.data}`;
+                const itens = document.createElement("p");
+                itens.textContent = doacao.itens.map(item => `${item.nome} (quantidade: ${item.quantidade})`).join(", ");
+                detalhes.append(titulo, itens);
+                registro.append(detalhes);
+                lista.append(registro);
+            });
+        }
+
+        function adicionarItem() {
+            const linha = document.createElement("div");
+            linha.className = "item-doacao";
+            const nomeCampo = document.createElement("div");
+            nomeCampo.className = "campo";
+            const nomeLabel = document.createElement("label");
+            nomeLabel.textContent = "Item";
+            const nome = document.createElement("input");
+            nome.required = true;
+            nome.placeholder = "Ex.: cesta básica";
+            nomeLabel.htmlFor = `item-${novoId()}`;
+            nome.id = nomeLabel.htmlFor;
+            nomeCampo.append(nomeLabel, nome);
+            const quantidadeCampo = document.createElement("div");
+            quantidadeCampo.className = "campo";
+            const quantidadeLabel = document.createElement("label");
+            quantidadeLabel.textContent = "Quantidade";
+            const quantidade = document.createElement("input");
+            quantidade.type = "number";
+            quantidade.min = "1";
+            quantidade.step = "1";
+            quantidade.value = "1";
+            quantidade.required = true;
+            quantidadeLabel.htmlFor = `quantidade-${novoId()}`;
+            quantidade.id = quantidadeLabel.htmlFor;
+            quantidadeCampo.append(quantidadeLabel, quantidade);
+            const remover = document.createElement("button");
+            remover.className = "acao acao-secundaria remover-item";
+            remover.type = "button";
+            remover.textContent = "Remover";
+            remover.setAttribute("aria-label", "Remover item da doação");
+            remover.addEventListener("click", () => {
+                if (document.querySelector("#itens-doacao").children.length > 1) linha.remove();
+            });
+            linha.append(nomeCampo, quantidadeCampo, remover);
+            document.querySelector("#itens-doacao").append(linha);
+        }
+
+        document.querySelector("#form-login").addEventListener("submit", async evento => {
+            evento.preventDefault();
+            const formulario = new FormData(evento.currentTarget);
+            try {
+                await entrar(formulario.get("email"), formulario.get("senha"));
+                evento.currentTarget.reset();
+            } catch (erro) {
+                exibirMensagem(mensagemAcesso, erro.message, true);
+            }
+        });
+
+        document.querySelector("#entrar-demo").addEventListener("click", async () => {
+            try {
+                await entrar(EMAIL_DEMO, SENHA_DEMO);
+            } catch (erro) {
+                exibirMensagem(mensagemAcesso, erro.message, true);
+            }
+        });
+
+        document.querySelector("#form-cadastro").addEventListener("submit", async evento => {
+            evento.preventDefault();
+            const formulario = new FormData(evento.currentTarget);
+            try {
+                const cadastro = exigirSucesso(await apiRequest("POST", "/api/auth/register", {
+                    nome: formulario.get("nome"),
+                    email: formulario.get("email"),
+                    senha: formulario.get("senha")
+                }));
+                sessionStorage.setItem(CHAVE_TOKEN, cadastro.token);
+                evento.currentTarget.reset();
+                await atualizarPainel(cadastro.doador);
+            } catch (erro) {
+                exibirMensagem(mensagemAcesso, erro.message, true);
+            }
+        });
+
+        document.querySelector("#form-editar-doador").addEventListener("submit", async evento => {
+            evento.preventDefault();
+            try {
+                const dados = exigirSucesso(await apiRequest("PUT", "/api/donors", {
+                    id: document.querySelector("#doador-id").value,
+                    nome: document.querySelector("#doador-nome").value,
+                    email: document.querySelector("#doador-email").value
+                }));
+                evento.currentTarget.hidden = true;
+                await atualizarPainel({ nome: document.querySelector("#nome-logado").textContent });
+                exibirMensagem(mensagemAcesso, `Cadastro de ${dados.nome} atualizado.`, false);
+            } catch (erro) {
+                exibirMensagem(mensagemAcesso, erro.message, true);
+            }
+        });
+
+        document.querySelector("#cancelar-edicao").addEventListener("click", () => {
+            document.querySelector("#form-editar-doador").hidden = true;
+        });
+
+        document.querySelector("#adicionar-item").addEventListener("click", adicionarItem);
+
+        document.querySelector("#form-doacao").addEventListener("submit", async evento => {
+            evento.preventDefault();
+            const campos = Array.from(document.querySelectorAll(".item-doacao"));
+            const itens = campos.map(linha => ({
+                nome: linha.querySelector('input[type="text"], input:not([type])').value,
+                quantidade: Number(linha.querySelector('input[type="number"]').value)
+            }));
+            try {
+                const respostaDoacao = exigirSucesso(await apiRequest("POST", "/api/donations", {
+                    doadorId: document.querySelector("#doador-id").value || idDemo,
+                    itens
+                }));
+                mensagemDoacao.textContent = "";
+                document.querySelector("#itens-doacao").replaceChildren();
+                adicionarItem();
+                const lista = exigirSucesso(await apiRequest("GET", "/api/donations"));
+                renderizarDoacoes(lista);
+                exibirMensagem(mensagemDoacao, `Doação registrada com ${respostaDoacao.itens.length} item(ns).`, false);
+            } catch (erro) {
+                exibirMensagem(mensagemDoacao, erro.message, true);
+            }
+        });
+
+        document.querySelector("#sair").addEventListener("click", () => {
+            sessionStorage.removeItem(CHAVE_TOKEN);
+            painelDoador.hidden = true;
+            acesso.hidden = false;
+            document.querySelector("#form-editar-doador").hidden = true;
+            mensagemAcesso.textContent = "Você saiu da sua conta.";
+            mensagemAcesso.className = "mensagem sucesso";
+        });
+
+        carregarDados();
+        if (sessionStorage.getItem(CHAVE_TOKEN)) {
+            const dados = carregarDados();
+            const emailSessao = sessionStorage.getItem("irv-email-demo");
+            const doadorSessao = dados.doadores.find(doador => doador.email === emailSessao) || dados.doadores[0];
+            atualizarPainel(doadorSessao).catch(erro => {
+                sessionStorage.removeItem(CHAVE_TOKEN);
+                exibirMensagem(mensagemAcesso, erro.message, true);
+            });
+        }
+    </script>
+</body>
+</html>
